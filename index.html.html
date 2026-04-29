@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelulusan SMK IT Shodiqussalam 2025/2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, #064e3b, #020617);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .school-gradient {
+            background: linear-gradient(135deg, #1a6d3c 0%, #2ecc71 100%);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+    <div class="max-w-lg w-full glass-card rounded-[2.5rem] shadow-2xl overflow-hidden p-8 md:p-10 relative">
+        
+        <div class="text-center mb-8">
+            <img src="logo.png" alt="logo.png" class="w-24 h-24 mx-auto mb-4 drop-shadow-lg">
+            <h1 class="text-2xl font-extrabold text-slate-800 tracking-tight leading-tight uppercase">
+                SMK IT Shodiqussalam
+            </h1>
+            <div class="h-1.5 w-16 bg-[#f6b93b] mx-auto mt-3 rounded-full"></div>
+            <p class="text-[11px] text-slate-500 uppercase tracking-[0.3em] mt-4 font-bold">Pengumuman Kelulusan 2025/2026</p>
+        </div>
+
+        <div id="countdown-container" class="text-center mb-6 p-6 bg-emerald-50 rounded-[2rem] border border-emerald-100">
+            <p class="text-[10px] text-emerald-600 mb-2 font-bold uppercase tracking-widest text-center">Akses dibuka dalam:</p>
+            <div id="timer" class="text-2xl md:text-3xl font-mono font-black text-emerald-800 italic text-center uppercase tracking-tighter">
+                Menghitung...
+            </div>
+            <p class="text-[9px] text-slate-400 mt-3 font-medium uppercase">Senin, 4 Mei 2026 - Jam 17:00 WIB</p>
+        </div>
+
+        <div id="input-section" class="hidden space-y-5 animate-in fade-in duration-700">
+            <div class="space-y-1">
+                <label class="text-[10px] font-bold text-slate-500 ml-2 uppercase">NISN Siswa</label>
+                <input type="text" id="nisn" placeholder="Masukkan 10 digit NISN" 
+                    class="w-full px-6 py-4 bg-slate-100 border-none rounded-2xl focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all font-semibold outline-none shadow-inner text-sm">
+            </div>
+            <div class="space-y-1">
+                <label class="text-[10px] font-bold text-slate-500 ml-2 uppercase">Tanggal Lahir</label>
+                <input type="date" id="tgl_lahir" 
+                    class="w-full px-6 py-4 bg-slate-100 border-none rounded-2xl focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all font-semibold outline-none shadow-inner text-sm">
+            </div>
+            <button onclick="prosesLogin()" 
+                class="w-full school-gradient hover:opacity-90 text-white font-bold py-5 rounded-2xl shadow-lg transition transform active:scale-95 text-xs uppercase tracking-widest mt-4">
+                Masuk Sistem
+            </button>
+        </div>
+
+        <div id="result-section" class="hidden">
+            <div id="capture-area" class="bg-white p-6 rounded-3xl text-center">
+                <div class="mb-6">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <h2 id="display-nama" class="text-xl font-black text-slate-800 uppercase italic leading-tight"></h2>
+                    <p id="display-nisn" class="text-[11px] font-bold text-emerald-700 mt-1"></p>
+                </div>
+
+                <div class="school-gradient p-8 rounded-[2rem] text-white relative overflow-hidden text-center shadow-xl">
+                    <p class="text-lg font-bold mb-3">Selamat!</p>
+                    <p class="text-xs leading-relaxed font-medium mb-4">
+                        Anda telah dinyatakan <span class="font-black text-[#f6b93b] text-base">LULUS</span> dalam Ujian Sekolah<br>
+                        <span class="font-bold">SMK IT Shodiqussalam</span><br>
+                        Tahun Pelajaran 2025/2026.
+                    </p>
+                    <div class="h-px bg-white/20 w-full mb-4"></div>
+                    <p class="text-[9px] opacity-90 italic leading-relaxed">
+                        "Semoga ilmu yang diperoleh bermanfaat dan menjadi bekal untuk meraih kesuksesan di masa depan. Selamat dan sukses!"
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3 mt-8">
+                <button onclick="downloadPDF()" class="bg-slate-800 text-white font-bold py-4 rounded-2xl text-xs uppercase flex items-center justify-center gap-2 shadow-lg">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    Unduh Hasil (PDF)
+                </button>
+                <button onclick="window.location.reload()" class="text-slate-400 font-bold py-2 text-[10px] uppercase tracking-widest hover:text-emerald-700">
+                    ← Cek Siswa Lain
+                </button>
+            </div>
+        </div>
+
+        <footer class="mt-10 text-center">
+            <p class="text-[9px] text-slate-400 font-bold uppercase tracking-[0.2em]">&copy; 2026 SMK IT Shodiqussalam</p>
+        </footer>
+    </div>
+
+    <script>
+        // TARGET WAKTU: 4 MEI 2026 - 17:00:00 WIB
+        const TARGET_DATE = new Date("May 4, 2026 17:00:00").getTime();
+        
+        // DATA SISWA
+        const database = {
+            "0082314886": { nama: "FRIZKILIA ANGGRAINI", tgl: "2008-05-06" },
+            "0085870152": { nama: "HIKMA MAULIA", tgl: "2008-03-30" },
+            "0083585169": { nama: "IKA SEPTIYANI", tgl: "2008-09-09" },
+            "0062486125": { nama: "MUHAMMAD GALEN PERMANA", tgl: "2006-08-03" },
+            "0081474535": { nama: "SRI LESTARI", tgl: "2008-03-22" },
+            "0075507768": { nama: "VIDI ADITYA PRATAMA", tgl: "2007-02-21" },
+            "0081270050": { nama: "WULAN RAMADANY", tgl: "2008-08-10" },
+            "0088098467": { nama: "YAZID ROBITUN NI'AM", tgl: "2007-04-17" }
+        };
+
+        // COUNTDOWN LOGIC
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = TARGET_DATE - now;
+
+            const timerDisplay = document.getElementById("timer");
+            const countdownContainer = document.getElementById("countdown-container");
+            const inputSection = document.getElementById("input-section");
+
+            if (distance < 0) {
+                clearInterval(x);
+                countdownContainer.style.display = "none";
+                inputSection.classList.remove("hidden");
+            } else {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                timerDisplay.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+            }
+        }, 1000);
+
+        // LOGIN LOGIC
+        function prosesLogin() {
+            const nisnVal = document.getElementById('nisn').value.trim();
+            const tglVal = document.getElementById('tgl_lahir').value;
+            const siswa = database[nisnVal];
+
+            if (siswa && siswa.tgl === tglVal) {
+                document.getElementById('input-section').classList.add('hidden');
+                document.getElementById('result-section').classList.remove('hidden');
+                document.getElementById('display-nama').innerText = siswa.nama;
+                document.getElementById('display-nisn').innerText = "NISN: " + nisnVal;
+            } else {
+                alert("Maaf, NISN atau Tanggal Lahir Anda salah.");
+            }
+        }
+
+        // DOWNLOAD PDF LOGIC
+        function downloadPDF() {
+            const element = document.getElementById('capture-area');
+            const namaSiswa = document.getElementById('display-nama').innerText;
+            const opt = {
+                margin: 0.5,
+                filename: `Kelulusan_${namaSiswa}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 3 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+</body>
+</html>
